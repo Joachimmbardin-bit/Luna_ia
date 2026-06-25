@@ -1,0 +1,10 @@
+{
+  "name": "luna-ai",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Luna AI - assistant conversationnel local avec backend IA.",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check script.js"
+  }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnostic Luna</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #2a2f38, #11141a 65%);
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .card {
+      width: min(420px, calc(100% - 32px));
+      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(24px);
+    }
+
+    .logo {
+      margin: 0 0 8px;
+      color: #afc6ff;
+      font-size: 42px;
+      text-align: center;
+      animation: breathe 4s ease-in-out infinite;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      text-align: center;
+      font-size: 28px;
+    }
+
+    p {
+      color: #c9ced6;
+      line-height: 1.5;
+    }
+
+    strong {
+      color: #ffffff;
+    }
+
+    button,
+    a {
+      display: inline-flex;
+      justify-content: center;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="logo">☾ ✦ ☽</p>
+    <h1>Diagnostic Luna</h1>
+    <p id="status">Test du serveur en cours...</p>
+    <button id="retryButton">Retester</button>
+    <a href="luna.html">Ouvrir Luna</a>
+  </main>
+
+  <script>
+    const statusText = document.querySelector("#status");
+    const retryButton = document.querySelector("#retryButton");
+
+    async function checkServer() {
+      statusText.textContent = "Test du serveur en cours...";
+
+      try {
+        const response = await fetch("/api/status");
+        const data = await response.json();
+
+        if (!response.ok || data.ok !== true) {
+          throw new Error(data.error || "Reponse serveur invalide.");
+        }
+
+        statusText.innerHTML = data.hasApiKey
+          ? "<strong>Serveur detecte.</strong><br>Cle API detectee.<br>Modele : " + data.model + "<br>Recherche web : " + (data.webSearchEnabled ? "activee" : "desactivee")
+          : "<strong>Serveur detecte.</strong><br>Il manque la cle API dans le fichier .env.";
+      } catch (error) {
+        statusText.innerHTML = "<strong>Serveur non detecte.</strong><br>Lance d'abord <code>node server.js</code> ou double-clique sur <code>lancer-luna.bat</code>.";
+      }
+    }
+
+    retryButton.addEventListener("click", checkServer);
+    checkServer();
+  </script>
+</body>
+</html>

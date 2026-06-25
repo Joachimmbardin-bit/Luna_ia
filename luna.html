@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luna AI</title>
+  <link rel="stylesheet" href="luna.css">
+</head>
+<body>
+  <main class="phone">
+    <div class="content">
+      <section class="screen" id="authScreen">
+        <header class="topBar">
+          <div class="brand">
+            <button class="miniLogoShell lunaLogoTarget" aria-label="Logo Luna">
+              <span class="miniLogo">☾✦☽</span>
+            </button>
+            <div class="brandText">
+              <strong>Compte Luna</strong>
+              <span>Connexion simulée</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="authCard">
+          <div class="authTabs">
+            <button class="active" id="loginTabButton">Connexion</button>
+            <button id="signupTabButton">Inscription</button>
+          </div>
+
+          <input id="authNameInput" type="text" placeholder="Nom">
+          <input id="authEmailInput" type="email" placeholder="Email">
+          <button class="glassAction fullButton" id="authSubmitButton">Continuer</button>
+          <p class="emptyState">Authentification locale préparée pour une future vraie connexion.</p>
+        </section>
+      </section>
+
+      <section class="screen" id="dashboardScreen">
+        <header class="topBar">
+          <div class="brand">
+            <button class="miniLogoShell lunaLogoTarget" aria-label="Logo Luna">
+              <span class="miniLogo">☾✦☽</span>
+            </button>
+            <div class="brandText">
+              <strong>Dashboard</strong>
+              <span>Luna V3.1</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="globalSearchCard">
+          <input id="globalSearchInput" type="text" placeholder="Rechercher dans Luna...">
+          <div id="globalSearchResults" class="globalSearchResults"></div>
+        </section>
+
+        <section class="dashboardGrid">
+          <article class="dashboardCard">
+            <span>Conversations</span>
+            <strong id="dashboardConversationCount">0</strong>
+          </article>
+
+          <article class="dashboardCard">
+            <span>Messages</span>
+            <strong id="dashboardMessageCount">0</strong>
+          </article>
+
+          <article class="dashboardCard">
+            <span>Favoris</span>
+            <strong id="dashboardFavoriteCount">0</strong>
+          </article>
+        </section>
+
+        <section class="quickActionsCard">
+          <h2>Actions rapides</h2>
+          <button id="dashboardNewChatButton">Nouvelle discussion</button>
+          <button id="dashboardVoiceButton">Mode vocal</button>
+          <button id="dashboardImageButton">Créer une image</button>
+          <button id="dashboardFocusButton">Mode Focus</button>
+        </section>
+
+        <section class="recentCard">
+          <h2>Conversations récentes</h2>
+          <div id="dashboardRecentList" class="recentList"></div>
+        </section>
+
+        <section class="dashboardEcosystem">
+          <article class="recentCard">
+            <h2>Projets récents</h2>
+            <div id="dashboardProjectList" class="recentList"></div>
+          </article>
+
+          <article class="recentCard">
+            <h2>Notes récentes</h2>
+            <div id="dashboardNoteList" class="recentList"></div>
+          </article>
+
+          <article class="recentCard">
+            <h2>Tâches du jour</h2>
+            <div id="dashboardTaskList" class="recentList"></div>
+          </article>
+        </section>
+
+        <section class="widgetsGrid">
+          <article class="widgetCard">
+            <span>Météo</span>
+            <strong>18°C</strong>
+            <small>Simulation</small>
+          </article>
+
+          <article class="widgetCard">
+            <span>Note rapide</span>
+            <textarea id="quickNoteInput" placeholder="Écris une note..."></textarea>
+          </article>
+
+          <article class="widgetCard">
+            <span>Tâches</span>
+            <input id="quickTaskInput" type="text" placeholder="Nouvelle tâche">
+            <button id="addQuickTaskButton">Ajouter</button>
+            <div id="quickTaskList"></div>
+          </article>
+
+          <article class="widgetCard">
+            <span>Raccourcis IA</span>
+            <button class="toolShortcut" data-tool="idea">Idée</button>
+            <button class="toolShortcut" data-tool="plan">Plan</button>
+          </article>
+        </section>
+      </section>
+
+      <section class="screen activeScreen" id="chatScreen">
+        <header class="topBar">
+          <div class="brand">
+            <button class="miniLogoShell lunaLogoTarget" id="logoButton" aria-label="Logo Luna">
+              <span class="miniLogo">☾✦☽</span>
+            </button>
+            <div class="brandText">
+              <strong>Luna</strong>
+              <span>En ligne</span>
+            </div>
+          </div>
+          <button class="glassAction" id="newChatButton">Nouveau</button>
+          <button class="glassAction" id="focusModeButton">Focus</button>
+        </header>
+
+        <section class="chatProjectLink">
+          <span>Projet lie</span>
+          <select id="activeConversationProjectSelect"></select>
+        </section>
+
+        <section class="webSearchPanel" id="webSearchPanel">
+          <div class="panelHeader">
+            <h2>Recherche Web</h2>
+            <span id="webStatus">Désactivée</span>
+          </div>
+
+          <div class="searchLine">
+            <input id="webSearchInput" type="text" placeholder="Rechercher avec Luna...">
+            <button id="webSearchButton">Rechercher</button>
+          </div>
+
+          <div class="webResults" id="webResults">
+            <p class="emptyState">Active la recherche web dans Réglages.</p>
+          </div>
+        </section>
+
+        <section class="imagePanel" id="imagePanel">
+          <div class="panelHeader">
+            <h2>Image</h2>
+            <span>Prévisualisation</span>
+          </div>
+
+          <input id="imageInput" type="file" accept="image/*" hidden>
+          <div class="imagePreview" id="imagePreview">Aucune image sélectionnée</div>
+          <p class="imageAnswer" id="imageAnswer">L’analyse visuelle sera connectée dans une prochaine version.</p>
+        </section>
+
+        <section class="voicePanel" id="voicePanel">
+          <div class="panelHeader">
+            <h2>Mode vocal</h2>
+            <span id="voiceStatus">En attente</span>
+          </div>
+
+          <button class="glassAction fullButton" id="startVoiceButton">Commencer l’écoute</button>
+          <p class="voiceTranscript" id="voiceTranscript">La transcription vocale sera simulée ici.</p>
+        </section>
+
+        <section class="imageGenerationPanel" id="imageGenerationPanel">
+          <div class="panelHeader">
+            <h2>Créer une image</h2>
+            <span>Simulation</span>
+          </div>
+
+          <div class="searchLine">
+            <input id="imagePromptInput" type="text" placeholder="Décris l’image à créer...">
+            <button id="generateImageButton">Créer</button>
+          </div>
+
+          <div class="generatedGallery" id="generatedGallery"></div>
+        </section>
+
+        <section class="toolsPanel" id="toolsPanel">
+          <div class="panelHeader">
+            <h2>Outils Luna</h2>
+            <span>Premium</span>
+          </div>
+
+          <div class="toolsGrid">
+            <button class="toolCardButton" data-tool="summary">Résumer un texte</button>
+            <button class="toolCardButton" data-tool="correct">Corriger un texte</button>
+            <button class="toolCardButton" data-tool="idea">Générer une idée</button>
+            <button class="toolCardButton" data-tool="plan">Créer un plan</button>
+            <button class="toolCardButton" data-tool="code">Aider au code</button>
+            <button class="toolCardButton" data-tool="translate">Traduction</button>
+            <button class="toolCardButton" data-tool="rewrite">Reformulation</button>
+          </div>
+
+          <article class="toolDetailCard" id="toolDetailCard">
+            <strong>Sélectionne un outil</strong>
+            <span>Luna préparera une réponse adaptée.</span>
+          </article>
+        </section>
+
+        <div class="messages" id="messageList">
+          <div class="message lunaMessage">Salut Joachim, je suis prête. Que veux-tu créer aujourd’hui ?</div>
+        </div>
+
+        <section class="composer">
+          <div class="inputLine">
+            <input class="messageInput" id="messageInput" type="text" placeholder="Demander à Luna...">
+            <button class="sendButton" id="sendButton" aria-label="Envoyer">↑</button>
+          </div>
+
+          <div class="toolRow">
+            <button class="toolButton" id="microButton" aria-label="Micro">🎤</button>
+            <button class="toolButton" id="imageButton" aria-label="Image">▧</button>
+            <button class="toolButton" id="plusButton" aria-label="Plus">＋</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="screen" id="historyScreen">
+        <header class="topBar">
+          <div class="brand">
+            <button class="miniLogoShell lunaLogoTarget" aria-label="Logo Luna">
+              <span class="miniLogo">☾✦☽</span>
+            </button>
+            <div class="brandText">
+              <strong>Historique</strong>
+              <span>Luna</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="historyTools">
+          <input id="historySearchInput" type="text" placeholder="Rechercher une conversation...">
+          <button id="sortHistoryButton">Tri date</button>
+        </div>
+
+        <div class="historyTools advancedHistoryTools">
+          <select id="historyFilterSelect">
+            <option value="all">Toutes</option>
+            <option value="favorite">Favoris</option>
+            <option value="archived">Archivées</option>
+            <option value="active">Actives</option>
+          </select>
+          <input id="historyTagInput" type="text" placeholder="Filtrer par tag...">
+        </div>
+
+        <div class="historyTools">
+          <button id="exportAllButton">Exporter JSON</button>
+          <button id="importButton">Importer JSON</button>
+          <input id="importFileInput" type="file" accept="application/json,.json" hidden>
+        </div>
+
+        <div class="historyList" id="historyList"></div>
+      </section>
+
+      <section class="screen" id="projectsScreen">
+        <header class="topBar">
+          <div class="brand">
+            <button class="miniLogoShell lunaLogoTarget" aria-label="Logo Luna">
+              <span class="miniLogo">☾✦☽</span>
+            </button>
+            <div class="brandText">
+              <strong>Projets</strong>
+              <span>Espace Luna</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="ecosystemCard">
+          <h2>Nouveau projet</h2>
+          <div class="searchLine">
+            <input id="projectInput" type="text" placeholder="Nom du projet">
+            <button id="addProjectButton">Créer</button>
+          </div>
+          <div class="projectMetaForm">
+            <select id="projectDurationTypeInput">
+              <option value="none">Aucune duree</option>
+              <option value="exact">Duree precise</option>
+              <option value="estimate">Duree estimee</option>
+            </select>
+            <input id="projectDurationInput" type="text" placeholder="Ex : 2 semaines, 3 mois">
+            <select id="projectInterventionInput">
+              <option value="medium">Intervention moyenne</option>
+              <option value="strong">Intervention forte</option>
+              <option value="light">Intervention legere</option>
+              <option value="none">Aucune intervention</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="ecosystemCard">
+          <h2>Assistant de projet</h2>
+          <select id="projectAssistantSelect"></select>
+          <div class="assistantActions">
+            <button id="summarizeProjectButton">Résumer</button>
+            <button id="actionsProjectButton">Actions</button>
+            <button id="organizeProjectButton">Organiser</button>
+          </div>
+          <p id="projectAssistantOutput" class="emptyState">Choisis un projet pour que Luna t'aide à l'organiser.</p>
+        </section>
+
+        <div class="ecosystemList" id="projectList"></div>
+      </section>
+
+      <section class="screen" id="notesScreen">
+        <header class="topBar">
+          <div class="brand">
+            <button class="miniLogoShell lunaLogoTarget" aria-label="Logo Luna">
+              <span class="miniLogo">☾✦☽</span>
+            </button>
+            <div class="brandText">
+              <strong>Notes Luna</strong>
+              <span>Idées et brouillons</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="ecosystemCard">
+          <input id="noteTitleInput" type="text" placeholder="Titre de la note">
+          <select id="noteProjectSelect"></select>
+          <textarea id="noteContentInput" placeholder="Écris ta note..."></textarea>
+          <button class="glassAction fullButton" id="addNoteButton">Ajouter la note</button>
+        </section>
+
+        <div class="ecosystemList" id="noteList"></div>
+      </section>
+
+      <section class="screen" id="tasksScreen">
+        <header class="topBar">
+          <div class="brand">
+            <button class="miniLogoShell lunaLogoTarget" aria-label="Logo Luna">
+              <span class="miniLogo">☾✦☽</span>
+            </button>
+            <div class="brandText">
+              <strong>Tâches</strong>
+              <span>Organisation</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="ecosystemCard">
+          <input id="taskTitleInput" type="text" placeholder="Nouvelle tâche">
+          <select id="taskProjectSelect"></select>
+          <select id="taskStatusInput">
+            <option value="todo">À faire</option>
+            <option value="doing">En cours</option>
+            <option value="done">Terminé</option>
+          </select>
+          <select id="taskPriorityInput">
+            <option value="low">Priorité basse</option>
+            <option value="normal">Priorité normale</option>
+            <option value="high">Priorité haute</option>
+          </select>
+          <button class="glassAction fullButton" id="addTaskButton">Ajouter la tâche</button>
+        </section>
+
+        <section class="taskFilters">
+          <button class="active" data-task-filter="all">Toutes</button>
+          <button data-task-filter="todo">À faire</button>
+          <button data-task-filter="doing">En cours</button>
+          <button data-task-filter="done">Terminé</button>
+        </section>
+
+        <div class="ecosystemList" id="taskList"></div>
+      </section>
+
+      <section class="screen" id="statsScreen">
+        <header class="topBar">
+          <div class="brand">
+            <button class="miniLogoShell lunaLogoTarget" aria-label="Logo Luna">
+              <span class="miniLogo">☾✦☽</span>
+            </button>
+            <div class="brandText">
+              <strong>Statistiques</strong>
+              <span>Luna V3.1</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="statsGrid ecosystemStats">
+          <div>
+            <span>Conversations</span>
+            <strong id="statsConversationCount">0</strong>
+          </div>
+          <div>
+            <span>Projets</span>
+            <strong id="statsProjectCount">0</strong>
+          </div>
+          <div>
+            <span>Notes</span>
+            <strong id="statsNoteCount">0</strong>
+          </div>
+          <div>
+            <span>Tâches</span>
+            <strong id="statsTaskCount">0</strong>
+          </div>
+          <div>
+            <span>Tâches terminées</span>
+            <strong id="statsDoneTaskCount">0</strong>
+          </div>
+          <div>
+            <span>Priorité haute</span>
+            <strong id="statsHighTaskCount">0</strong>
+          </div>
+        </section>
+      </section>
+
+      <section class="screen" id="settingsScreen">
+        <header class="topBar">
+          <div class="brand">
+            <button class="miniLogoShell lunaLogoTarget" aria-label="Logo Luna">
+              <span class="miniLogo">☾✦☽</span>
+            </button>
+            <div class="brandText">
+              <strong>Réglages</strong>
+              <span>Luna</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="settingsList">
+          <article class="settingsCard">
+            <h2>Compte</h2>
+            <div class="settingRow">
+              <span>Nom</span>
+              <strong>Joachim</strong>
+            </div>
+            <div class="settingRow">
+              <span>Version</span>
+              <strong>Luna v3.1</strong>
+            </div>
+          </article>
+
+          <article class="settingsCard">
+            <h2>Apparence</h2>
+            <div class="appearanceChoice">
+              <button class="themeButton" id="lightModeButton">○ Mode clair</button>
+              <button class="themeButton active" id="darkModeButton">● Mode sombre</button>
+              <button class="themeButton" id="autoModeButton">◐ Mode automatique</button>
+            </div>
+          </article>
+
+          <article class="settingsCard">
+            <h2>Thèmes Luna</h2>
+            <div class="themeGrid">
+              <button class="premiumThemeButton active" data-theme="classic">Classic</button>
+              <button class="premiumThemeButton" data-theme="night">Night</button>
+              <button class="premiumThemeButton" data-theme="ice">Ice</button>
+              <button class="premiumThemeButton" data-theme="aurora">Aurora</button>
+              <button class="premiumThemeButton" data-theme="pure">Pure</button>
+            </div>
+          </article>
+
+          <article class="settingsCard">
+            <h2>Avancés</h2>
+            <label class="selectSetting">
+              <span>Taille du texte</span>
+              <select id="textSizeSelect">
+                <option value="small">Petite</option>
+                <option value="normal">Normale</option>
+                <option value="large">Grande</option>
+              </select>
+            </label>
+            <label class="selectSetting">
+              <span>Langue</span>
+              <select id="languageSelect">
+                <option value="fr">Français</option>
+                <option value="en">English</option>
+              </select>
+            </label>
+            <div class="settingRow">
+              <span>Réduire les animations</span>
+              <button class="toggle" data-setting="reduceMotion" aria-label="Réduire les animations"></button>
+            </div>
+            <div class="settingRow">
+              <span>Confidentialité locale</span>
+              <button class="toggle on" data-setting="privacy" aria-label="Confidentialité locale"></button>
+            </div>
+          </article>
+
+          <article class="settingsCard">
+            <h2>IA</h2>
+            <div class="settingRow">
+              <span>Connexion IA réelle</span>
+              <button class="toggle" data-setting="realAI" aria-label="Connexion IA réelle"></button>
+            </div>
+            <label class="selectSetting">
+              <span>Serveur IA local</span>
+              <input id="apiEndpointInput" type="text" placeholder="http://localhost:8787/api/chat">
+            </label>
+            <p class="emptyState" id="aiConnectionStatus">IA locale simulée active.</p>
+            <button class="glassAction fullButton" id="testAIConnectionButton">Tester la connexion IA</button>
+            <div class="settingRow">
+              <span>Mémoire Luna</span>
+              <button class="toggle on" data-setting="memory" aria-label="Mémoire Luna"></button>
+            </div>
+            <div class="settingRow">
+              <span>Recherche Web</span>
+              <button class="toggle" data-setting="web" aria-label="Recherche Web"></button>
+            </div>
+            <div class="settingRow">
+              <span>Animations</span>
+              <button class="toggle on" data-setting="animations" aria-label="Animations"></button>
+            </div>
+          </article>
+
+          <article class="settingsCard">
+            <h2>Réponses</h2>
+            <label class="selectSetting">
+              <span>Longueur</span>
+              <select id="responseLengthSelect">
+                <option value="short">Courtes</option>
+                <option value="normal">Normales</option>
+                <option value="long">Longues</option>
+              </select>
+            </label>
+
+            <label class="selectSetting">
+              <span>Créativité</span>
+              <select id="creativitySelect">
+                <option value="low">Faible</option>
+                <option value="medium">Moyenne</option>
+                <option value="high">Élevée</option>
+              </select>
+            </label>
+          </article>
+
+          <article class="settingsCard">
+            <h2>Mémoire</h2>
+            <label class="selectSetting">
+              <span>Prénom</span>
+              <input id="userFirstNameInput" type="text" placeholder="Joachim">
+            </label>
+            <label class="selectSetting">
+              <span>Préférence</span>
+              <input id="userPreferenceInput" type="text" placeholder="Réponses claires et simples">
+            </label>
+            <label class="selectSetting">
+              <span>Niveau d'intervention</span>
+              <select id="interventionLevelSelect">
+                <option value="strong">Forte</option>
+                <option value="medium">Moyenne</option>
+                <option value="light">Légère</option>
+                <option value="none">Aucune</option>
+              </select>
+            </label>
+            <button class="glassAction fullButton" id="saveMemoryButton">Enregistrer la mémoire</button>
+          </article>
+
+          <article class="settingsCard">
+            <h2>Questionnaire Luna</h2>
+            <p class="emptyState">Facultatif. Il aide Luna à mieux comprendre ta manière de travailler.</p>
+            <div class="questionnaireGrid">
+              <label class="selectSetting">
+                <span>Objectif principal</span>
+                <input id="profileGoalInput" type="text" placeholder="Ex : créer Luna, réviser, coder">
+              </label>
+              <label class="selectSetting">
+                <span>Moment productif</span>
+                <select id="workRhythmSelect">
+                  <option value="morning">Matin</option>
+                  <option value="afternoon">Après-midi</option>
+                  <option value="evening">Soir</option>
+                  <option value="variable">Variable</option>
+                </select>
+              </label>
+              <label class="selectSetting">
+                <span>Style d'aide</span>
+                <select id="helpStyleSelect">
+                  <option value="step">Étape par étape</option>
+                  <option value="direct">Direct</option>
+                  <option value="creative">Créatif</option>
+                  <option value="coach">Coach motivant</option>
+                </select>
+              </label>
+              <label class="selectSetting">
+                <span>Difficulté principale</span>
+                <select id="mainDifficultySelect">
+                  <option value="focus">Concentration</option>
+                  <option value="organization">Organisation</option>
+                  <option value="motivation">Motivation</option>
+                  <option value="understanding">Compréhension</option>
+                </select>
+              </label>
+              <label class="selectSetting">
+                <span>Rythme préféré</span>
+                <select id="paceSelect">
+                  <option value="slow">Calme</option>
+                  <option value="normal">Normal</option>
+                  <option value="fast">Rapide</option>
+                </select>
+              </label>
+            </div>
+            <button class="glassAction fullButton" id="saveQuestionnaireButton">Enregistrer le questionnaire</button>
+            <button class="glassAction fullButton" id="skipQuestionnaireButton">Passer pour l'instant</button>
+          </article>
+
+          <article class="settingsCard">
+            <h2>Confidentialité</h2>
+            <button class="glassAction fullButton" id="privacyModeButton">Mode confidentialité</button>
+            <button class="glassAction fullButton" id="clearCurrentChatButton">Effacer conversation actuelle</button>
+            <p class="emptyState">Les données restent locales dans ce navigateur.</p>
+          </article>
+
+          <article class="settingsCard aboutName">
+            <h2>À propos</h2>
+            <strong>Luna</strong>
+            <span>Version 3.1</span>
+            <span>Créé par Joachim</span>
+          </article>
+
+          <article class="settingsCard dangerCard">
+            <h2>Sécurité locale</h2>
+            <button class="glassAction fullButton" id="resetLunaButton">Réinitialiser Luna</button>
+            <p class="emptyState">Supprime les conversations, réglages et données locales.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen" id="memoryScreen">
+        <header class="topBar">
+          <div class="brand">
+            <button class="miniLogoShell lunaLogoTarget" aria-label="Logo Luna">
+              <span class="miniLogo">☾✦☽</span>
+            </button>
+            <div class="brandText">
+              <strong>Mémoire Luna</strong>
+              <span>Préférences</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="memoryCard">
+          <h2>Utilisateur</h2>
+          <div class="memoryRow">
+            <span>Prénom</span>
+            <strong id="memoryNameText">Joachim</strong>
+          </div>
+          <div class="memoryRow">
+            <span>Style préféré</span>
+            <strong id="memoryPreferenceText">Réponses claires</strong>
+          </div>
+          <div class="memoryRow">
+            <span>Intervention</span>
+            <strong id="memoryInterventionText">Moyenne</strong>
+          </div>
+        </section>
+
+        <section class="memoryCard">
+          <h2>Souvenirs importants</h2>
+          <div class="memoryControls">
+            <input id="memorySearchInput" type="text" placeholder="Rechercher un souvenir...">
+            <select id="memoryCategoryFilter">
+              <option value="all">Toutes</option>
+              <option value="project">Projet</option>
+              <option value="goal">Objectif</option>
+              <option value="preference">Préférence</option>
+              <option value="habit">Habitude</option>
+              <option value="constraint">Contrainte</option>
+              <option value="decision">Décision</option>
+              <option value="personal">Personnel</option>
+            </select>
+          </div>
+          <div class="memoryList" id="smartMemoryList"></div>
+        </section>
+
+        <section class="memoryCard">
+          <h2>Projets importants</h2>
+          <div class="searchLine">
+            <input id="projectMemoryInput" type="text" placeholder="Ajouter un projet...">
+            <button id="addProjectMemoryButton">Ajouter</button>
+          </div>
+          <div class="memoryList" id="projectMemoryList"></div>
+        </section>
+
+        <section class="memoryCard">
+          <h2>Conversations favorites</h2>
+          <div class="memoryList" id="favoriteMemoryList"></div>
+        </section>
+      </section>
+
+      <section class="screen" id="profileScreen">
+        <header class="topBar">
+          <div class="brand">
+            <button class="miniLogoShell lunaLogoTarget" aria-label="Logo Luna">
+              <span class="miniLogo">☾✦☽</span>
+            </button>
+            <div class="brandText">
+              <strong>Profil</strong>
+              <span>Joachim</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="profileCard">
+          <div class="profileAvatar" id="profileAvatar">☾✦☽</div>
+          <h1 id="profileNameTitle">Joachim</h1>
+          <p>Luna v3.1</p>
+        </section>
+
+        <section class="profileEditCard">
+          <h2>Personnalisation</h2>
+          <input id="profilePseudoInput" type="text" placeholder="Pseudo">
+          <input id="profileAvatarInput" type="text" placeholder="Avatar texte ou symbole">
+          <input id="profileColorInput" type="color" value="#afc6ff">
+          <select id="profileStyleSelect">
+            <option value="simple">Simple</option>
+            <option value="creative">Créatif</option>
+            <option value="technical">Technique</option>
+          </select>
+          <button class="glassAction fullButton" id="saveProfileButton">Enregistrer le profil</button>
+        </section>
+
+        <section class="profileInsightCard">
+          <h2>Profil évolutif</h2>
+          <div class="memoryRow">
+            <span>Objectif</span>
+            <strong id="profileGoalText">Non défini</strong>
+          </div>
+          <div class="memoryRow">
+            <span>Style Luna</span>
+            <strong id="profileHelpStyleText">Étape par étape</strong>
+          </div>
+          <div class="memoryRow">
+            <span>Réévaluation</span>
+            <strong id="profileReviewText">Disponible</strong>
+          </div>
+          <button class="glassAction fullButton" id="reviewProfileButton">Mettre à jour mon profil</button>
+        </section>
+
+        <section class="statsGrid">
+          <div>
+            <span>Messages envoyés</span>
+            <strong id="profileMessageCount">0</strong>
+          </div>
+          <div>
+            <span>Conversations</span>
+            <strong id="profileConversationCount">0</strong>
+          </div>
+          <div>
+            <span>Temps d'utilisation</span>
+            <strong id="profileUsageTime">0 min</strong>
+          </div>
+        </section>
+      </section>
+
+      <nav class="bottomNav">
+        <button data-screen="auth">Compte</button>
+        <button data-screen="dashboard">⌘ Dashboard</button>
+        <button class="active" data-screen="chat">💬 Chat</button>
+        <button data-screen="history">📚 Historique</button>
+        <button data-screen="projects">Projets</button>
+        <button data-screen="notes">Notes</button>
+        <button data-screen="tasks">Tâches</button>
+        <button data-screen="stats">Stats</button>
+        <button data-screen="memory">☾ Mémoire</button>
+        <button data-screen="settings">⚙️ Réglages</button>
+        <button data-screen="profile">👤 Profil</button>
+      </nav>
+    </div>
+  </main>
+
+  <button class="focusExitButton" id="focusExitButton">Quitter Focus</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
